@@ -5,8 +5,9 @@
 | Item | Value | Limit | Status |
 | --- | --- | --- | --- |
 | Filename | `submission/Project_Documentation.pdf` | — | Present |
-| Format | `PDF` (14 pages) | PDF or DOCX | **PASS** |
-| File Size | `2.18 MB` (`2,229.38 KB` / `2,282,881 bytes`) | `<= 10 MB` | **PASS** |
+| Format | `PDF` (18 pages) | PDF or DOCX | **PASS** |
+| File Size | `2.26 MB` (`2,308.98 KB` / `2,364,393 bytes`) | `<= 10 MB` | **PASS** |
+| Editable Source | `submission/Project_Documentation.html` | Optional | Present |
 
 ---
 
@@ -32,10 +33,4 @@
 ## 3. Public GitHub Repository Status
 
 - **Local Git Repository:** Clean, secret-free commit history on `master` (`.env`, `server/.env`, `.pgdata/`, `node_modules/`, `client/dist/`, and `*.tsbuildinfo` excluded by `.gitignore`).
-- **Publishing Status:** **Not yet published** — awaiting manual GitHub repository creation/authentication and push authorization.
-- **Commands to Publish Public Repository (after creating `LeadPulse` as Public on GitHub or signing into `gh`):**
-  ```powershell
-  git remote add origin https://github.com/<YOUR_USERNAME>/LeadPulse.git
-  git push -u origin master
-  ```
-  *(Or with GitHub CLI: `gh auth login`, then `gh repo create LeadPulse --public --source=. --remote=origin --push --description "AI-powered lead recovery and conversion assistant for small businesses."`)*
+- **Publishing Status:** Public repository exists at `https://github.com/Jegan-SK/LeadPulse` (pushed at `6627b13`); push the latest local documentation commit with `git push` when ready.

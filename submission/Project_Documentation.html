@@ -1,0 +1,1185 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>LeadPulse — Project Documentation</title>
+<style>
+  @page {
+    size: A4;
+    margin: 18mm 16mm 18mm 16mm;
+  }
+  @page :first {
+    margin: 0;
+  }
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    margin: 0;
+    font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+    font-size: 9.4pt;
+    line-height: 1.49;
+    color: #1F2937;
+    background: #FFFFFF;
+  }
+  code, pre {
+    font-family: 'JetBrains Mono', 'Consolas', monospace;
+  }
+
+  /* Cover Page */
+  .cover {
+    width: 210mm;
+    height: 297mm;
+    background: #0B1220;
+    color: #E2E8F0;
+    padding: 26mm 22mm 22mm 22mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    page-break-after: always;
+    position: relative;
+  }
+  .cover-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border: 1px solid rgba(16, 185, 129, 0.35);
+    background: #131D33;
+    color: #34D399;
+    padding: 5px 12px;
+    border-radius: 6px;
+    font-size: 8.5pt;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .cover-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 18mm;
+  }
+  .cover-title {
+    font-size: 30pt;
+    font-weight: 700;
+    color: #FFFFFF;
+    letter-spacing: -0.025em;
+    line-height: 1.15;
+    margin: 14px 0 10px 0;
+  }
+  .cover-subtitle {
+    font-size: 13.5pt;
+    font-weight: 500;
+    color: #10B981;
+    margin: 0 0 14px 0;
+  }
+  .cover-desc {
+    font-size: 10.5pt;
+    line-height: 1.65;
+    color: #94A3B8;
+    max-width: 155mm;
+    margin: 0;
+  }
+  .cover-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    border-top: 1px solid rgba(255,255,255,0.12);
+    padding-top: 14px;
+  }
+  .cover-meta-card {
+    background: #131D33;
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 6px;
+    padding: 10px 12px;
+  }
+  .cover-meta-label {
+    font-size: 7.5pt;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #94A3B8;
+    font-weight: 600;
+  }
+  .cover-meta-val {
+    font-size: 9.2pt;
+    color: #FFFFFF;
+    font-weight: 600;
+    margin-top: 3px;
+  }
+  .cover-footer {
+    border-top: 1px solid rgba(255,255,255,0.12);
+    padding-top: 10px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 8.5pt;
+    color: #94A3B8;
+  }
+
+  /* Main content typography */
+  .content {
+    padding: 0;
+  }
+  h1.sec {
+    font-size: 12.6pt;
+    font-weight: 700;
+    color: #0B1220;
+    border-bottom: 1.5px solid #E6E8EC;
+    padding-bottom: 3.5px;
+    margin: 13px 0 6px 0;
+    letter-spacing: -0.015em;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+  h1.sec .num {
+    color: #0D7A5F;
+    font-family: 'JetBrains Mono', monospace;
+    margin-right: 6px;
+  }
+  h2.sub {
+    font-size: 10.3pt;
+    font-weight: 600;
+    color: #111827;
+    margin: 11px 0 4px 0;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+  p {
+    margin: 0 0 7.5px 0;
+    text-align: left;
+  }
+  ul, ol {
+    margin: 4px 0 9px 0;
+    padding-left: 18px;
+  }
+  li {
+    margin-bottom: 3.5px;
+  }
+  li strong {
+    color: #111827;
+  }
+
+  /* Callout boxes */
+  .callout {
+    background: #F6F7F9;
+    border: 1px solid #E6E8EC;
+    border-left: 3px solid #0D7A5F;
+    border-radius: 5px;
+    padding: 8.5px 12px;
+    margin: 9px 0;
+    font-size: 8.9pt;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .callout.warn {
+    background: #FFFBEB;
+    border-color: #FDE68A;
+    border-left-color: #D97706;
+    color: #78350F;
+  }
+
+  /* Tables */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 7px 0 11px 0;
+    font-size: 8.5pt;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  th {
+    background: #F6F7F9;
+    color: #111827;
+    font-weight: 600;
+    text-align: left;
+    padding: 5.5px 8px;
+    border: 1px solid #D0D5DD;
+  }
+  td {
+    padding: 5px 8px;
+    border: 1px solid #E6E8EC;
+    vertical-align: top;
+  }
+  td code, th code {
+    background: #F3F4F6;
+    padding: 1px 4px;
+    border-radius: 3px;
+    font-size: 7.9pt;
+    color: #0B1220;
+  }
+
+  /* Figures & diagrams */
+  figure {
+    margin: 8px 0 10px 0;
+    padding: 6px;
+    border: 1px solid #E6E8EC;
+    border-radius: 6px;
+    background: #FAFAFB;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  figure img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 4px;
+    border: 1px solid #E6E8EC;
+  }
+  figcaption {
+    margin-top: 5px;
+    font-size: 8.2pt;
+    color: #4B5563;
+    text-align: center;
+  }
+  figcaption strong {
+    color: #0B1220;
+  }
+
+  pre.codeblock {
+    background: #0B1220;
+    color: #E2E8F0;
+    padding: 8.5px 12px;
+    border-radius: 6px;
+    font-size: 7.9pt;
+    line-height: 1.46;
+    overflow-x: auto;
+    margin: 6px 0 9px 0;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .toc-box {
+    border: 1px solid #E6E8EC;
+    background: #F9FAFB;
+    border-radius: 6px;
+    padding: 11px 15px;
+    margin-bottom: 13px;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .toc-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 3px 18px;
+    font-size: 8.7pt;
+  }
+  .challenge-card {
+    border: 1px solid #E6E8EC;
+    border-radius: 6px;
+    padding: 7px 10px;
+    margin-bottom: 6.5px;
+    background: #FFFFFF;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .challenge-title {
+    font-size: 9.4pt;
+    font-weight: 700;
+    color: #0B1220;
+    margin-bottom: 4px;
+  }
+  .challenge-card p {
+    margin: 0 0 3.5px 0;
+    font-size: 8.8pt;
+  }
+  .challenge-card p:last-child {
+    margin-bottom: 0;
+  }
+</style>
+</head>
+<body>
+
+<!-- ==================== 1. TITLE PAGE ==================== -->
+<section class="cover">
+  <div>
+    <div class="cover-brand">
+      <svg width="36" height="36" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="1" y="1" width="30" height="30" rx="7" fill="#131D33" stroke="#24324D" stroke-width="1.25"/>
+        <circle cx="16" cy="16" r="9" stroke="#10B981" stroke-opacity="0.3" stroke-width="1.25"/>
+        <path d="M6.5 16.5H11L13.5 10.5L17.2 21.5L20.2 14L22 16.5H25.5" stroke="#10B981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="25" cy="16.5" r="1.75" fill="#34D399"/>
+      </svg>
+      <div>
+        <div style="font-size:15pt;font-weight:700;color:#FFFFFF;letter-spacing:-0.01em;">LeadPulse</div>
+        <div style="font-size:8pt;color:#94A3B8;text-transform:uppercase;letter-spacing:0.08em;">Lead Intelligence Platform</div>
+      </div>
+    </div>
+
+    <div class="cover-badge">Project Technical Documentation &amp; Submission Report</div>
+    <h1 class="cover-title">LeadPulse</h1>
+    <p class="cover-subtitle">AI-Powered Lead Recovery &amp; Conversion Assistant</p>
+    <p class="cover-desc">
+      A focused B2B SaaS enquiry management, follow-up gap detection, and contextual customer-communication
+      platform engineered for small businesses, freelancers, consultants, and service providers transitioning
+      from ad-hoc spreadsheets and messaging threads to disciplined lead recovery.
+    </p>
+  </div>
+
+  <div>
+    <div class="cover-grid">
+      <div class="cover-meta-card">
+        <div class="cover-meta-label">Architecture</div>
+        <div class="cover-meta-val">React 18 + Express + PostgreSQL 19</div>
+      </div>
+      <div class="cover-meta-card">
+        <div class="cover-meta-label">AI Integration</div>
+        <div class="cover-meta-val">Google Gemini (@google/genai, Zod-validated)</div>
+      </div>
+      <div class="cover-meta-card">
+        <div class="cover-meta-label">Security &amp; Tenancy</div>
+        <div class="cover-meta-val">HS256 JWT + Business-Level Data Isolation</div>
+      </div>
+      <div class="cover-meta-card">
+        <div class="cover-meta-label">Verification Snapshot</div>
+        <div class="cover-meta-val">26 Backend Tests · 19 Browser E2E Checks</div>
+      </div>
+    </div>
+    <div class="cover-footer" style="margin-top:14px;">
+      <span>LeadPulse Project Documentation (V1 Locally Verified)</span>
+      <span>December 2026</span>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== TABLE OF CONTENTS & ABSTRACT ==================== -->
+<div class="content">
+  <div class="toc-box">
+    <div style="font-weight:700;font-size:10pt;color:#0B1220;margin-bottom:6px;">Document Contents</div>
+    <div class="toc-grid">
+      <div>02. Abstract</div>
+      <div>13. AI Implementation</div>
+      <div>03. Problem Statement</div>
+      <div>14. Priority Scoring &amp; Follow-up Radar</div>
+      <div>04. Proposed Solution</div>
+      <div>15. Database Design</div>
+      <div>05. Objectives</div>
+      <div>16. Security &amp; Data Protection</div>
+      <div>06. Core Features</div>
+      <div>17. Challenges Faced &amp; Solutions</div>
+      <div>07. System Architecture</div>
+      <div>18. Testing &amp; Verification</div>
+      <div>08. Technology Stack</div>
+      <div>19. Limitations</div>
+      <div>09. Implementation Methodology</div>
+      <div>20. Future Scope</div>
+      <div>10. Application Workflow</div>
+      <div>21. Setup &amp; Execution Instructions</div>
+      <div>11. Dataset Information</div>
+      <div>22. Conclusion</div>
+      <div>12. API Integrations</div>
+      <div>23. References</div>
+    </div>
+  </div>
+
+  <!-- 2. ABSTRACT -->
+  <h1 class="sec"><span class="num">02</span>Abstract</h1>
+  <p>
+    Small businesses, solo consultants, coaching centers, and boutique service agencies routinely receive warm
+    customer enquiries across WhatsApp, phone calls, email, website forms, and social media, yet track them
+    in scattered spreadsheets or chat histories. When follow-ups are delayed or forgotten, high-intent prospects
+    disengage silently. Traditional enterprise CRMs address this through complex multi-stage pipelines and
+    heavy administrative overhead that small teams (1–10 members) rarely maintain.
+  </p>
+  <p>
+    <strong>LeadPulse</strong> is an AI-powered lead recovery and conversion assistant designed specifically
+    around a disciplined follow-up workflow rather than bloated CRM configuration. The platform automatically
+    surfaces overlooked enquiries through a timezone-aware <em>Follow-up Gap Radar</em>, maintains a strict
+    separation between historical interactions and future planned tasks, ranks leads with an explainable
+    rule-based priority engine, and integrates Google Gemini (via the official <code>@google/genai</code> SDK
+    on the backend) to analyze recorded context and draft tone-matched follow-up messages under explicit
+    human review. Built with React 18, TypeScript, Tailwind CSS, Node.js/Express, and PostgreSQL 19, LeadPulse
+    operates with strict multi-tenant business isolation, Zod schema validation, and a deterministic fallback
+    mode when an external AI key is unavailable.
+  </p>
+
+  <!-- 3. PROBLEM STATEMENT -->
+  <h1 class="sec"><span class="num">03</span>Problem Statement</h1>
+  <p>
+    In small service businesses, customer acquisition is predominantly inbound and conversational. Prospective
+    clients enquire about pricing, availability, onboarding timelines, or custom requirements and expect timely,
+    contextual responses. Without a dedicated follow-up recovery system, small teams face four recurring
+    operational breakdowns:
+  </p>
+  <ul>
+    <li><strong>Silent pipeline leakage:</strong> Warm enquiries wait days without a response because there is no automated mechanism flagging overdue tasks or silent gaps after an initial touchpoint.</li>
+    <li><strong>Fragmented conversation memory:</strong> Past interactions (WhatsApp messages, phone calls, emails) are mixed together with future to-do reminders, making it difficult to recall what a customer actually asked before replying.</li>
+    <li><strong>Opaque prioritization:</strong> Flat spreadsheets treat a cold lead with no urgency identically to an interested prospect with an unanswered pricing question and an overdue callback.</li>
+    <li><strong>Drafting friction vs. automation risk:</strong> Writing thoughtful, personalized follow-up messages takes time under daily operational load, whereas automated bulk messaging risks sending generic or inaccurate spam to high-value relationships.</li>
+  </ul>
+  <p>
+    For a small business owner where every converted client represents meaningful revenue, losing warm enquiries
+    to missed follow-ups directly reduces return on marketing and referral effort.
+  </p>
+
+  <!-- 4. PROPOSED SOLUTION -->
+  <h1 class="sec"><span class="num">04</span>Proposed Solution</h1>
+  <p>
+    LeadPulse resolves enquiry leakage through a focused five-step recovery loop built around clarity,
+    accountability, and owner control:
+  </p>
+  <ol>
+    <li><strong>Detect follow-up gaps automatically:</strong> The Follow-up Gap Radar continuously evaluates active leads in the business's configured IANA timezone to classify overdue tasks, stale leads without planned next steps, and upcoming scheduled outreach.</li>
+    <li><strong>Separate past facts from future plans:</strong> Each lead workspace preserves an immutable chronological timeline of past interactions separately from scheduled future follow-ups and their recorded outcomes.</li>
+    <li><strong>Explain priority transparently:</strong> Every active lead receives an inspectable 0–100 attention score backed by explicit rule weights and textual evidence from recorded interactions.</li>
+    <li><strong>Analyze context with grounded AI:</strong> Server-side Gemini analysis summarizes recorded history, extracts expressed interests, objections, and unresolved questions, and recommends the next best action and channel without inventing unrecorded facts.</li>
+    <li><strong>Keep humans in control of sending:</strong> Owners generate or refine tone-specific message drafts, copy them to send through their preferred channel, and record manual completion—eliminating unreviewed outbound automation.</li>
+  </ol>
+
+  <!-- 5. OBJECTIVES -->
+  <h1 class="sec"><span class="num">05</span>Objectives</h1>
+  <ul>
+    <li><strong>Improve follow-up visibility:</strong> Surface overdue follow-ups and stale enquiries in one prioritized queue calculated in the business's local timezone.</li>
+    <li><strong>Help owners prioritize customer enquiries:</strong> Provide deterministic, rule-based priority scoring with visible point breakdowns and evidence.</li>
+    <li><strong>Reduce manual tracking effort:</strong> Unify lead profiles, chronological interaction logs, follow-up scheduling, and outcome recording in a streamlined interface.</li>
+    <li><strong>Provide contextual AI assistance:</strong> Deliver schema-validated lead analysis, next-best-action recommendations, and channel/tone-specific follow-up drafts while guarding against hallucination.</li>
+    <li><strong>Maintain a clear history of lead interactions:</strong> Preserve every inbound, outbound, and internal interaction chronologically, including automatic outbound logging when completing follow-ups or recording sent drafts.</li>
+  </ul>
+
+  <!-- 6. CORE FEATURES -->
+  <h1 class="sec"><span class="num">06</span>Core Features</h1>
+  <table>
+    <thead>
+      <tr>
+        <th style="width:26%;">Feature</th>
+        <th>Implemented Capability</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Lead Management</strong></td>
+        <td>Full CRUD lifecycle, stage transitions (<code>new</code>, <code>contacted</code>, <code>interested</code>, <code>on_hold</code>, <code>converted</code>, <code>lost</code>), search, stage/scope filtering, sortable columns, archive and restore, plus global keyboard search (<code>/</code>).</td>
+      </tr>
+      <tr>
+        <td><strong>Interaction Timeline</strong></td>
+        <td>Chronological record of past events (<code>call</code>, <code>email</code>, <code>whatsapp</code>, <code>meeting</code>, <code>note</code>, <code>other</code>) tagged by direction (<code>inbound</code>, <code>outbound</code>, <code>internal</code>) and timestamped in business timezone.</td>
+      </tr>
+      <tr>
+        <td><strong>Follow-up Scheduling</strong></td>
+        <td>Dedicated Follow-up Planner and per-lead scheduler supporting pending, completed (with mandatory outcome and optional automatic interaction logging), and cancelled tasks.</td>
+      </tr>
+      <tr>
+        <td><strong>Follow-up Gap Radar</strong></td>
+        <td>Mutually exclusive classification into <code>overdue_follow_up</code>, <code>stale_lead</code>, and <code>upcoming_follow_up</code> with category filters, priority filters, and sorting by priority, waiting time, or deadline.</td>
+      </tr>
+      <tr>
+        <td><strong>Explainable Priority Scoring</strong></td>
+        <td>Transparent 0–100 score (High / Medium / Low) displaying every triggered rule weight and supporting evidence string.</td>
+      </tr>
+      <tr>
+        <td><strong>Gemini-Powered Lead Analysis</strong></td>
+        <td>Server-side structured customer summary, expressed interests, objections, unresolved questions, and interaction patterns persisted per lead in PostgreSQL.</td>
+      </tr>
+      <tr>
+        <td><strong>Next-Best-Action Recommendations</strong></td>
+        <td>Enumerated recommended actions (<code>send_follow_up</code>, <code>answer_question</code>, <code>schedule_demo</code>, <code>send_pricing</code>, <code>request_clarification</code>, <code>close_or_archive</code>, <code>collect_initial_details</code>) paired with recommended channel and rationale.</td>
+      </tr>
+      <tr>
+        <td><strong>Contextual Email &amp; WhatsApp Drafts</strong></td>
+        <td>On-demand generation and regeneration across four tones (<code>professional</code>, <code>friendly</code>, <code>concise</code>, <code>persuasive</code>) and channels (including email subject line support), plus clipboard copy and "Record as Sent".</td>
+      </tr>
+      <tr>
+        <td><strong>Analytics Dashboard</strong></td>
+        <td>Real-vs-demo scope toggle (<code>All Data</code>, <code>Real Leads Only</code>, <code>Sample Only</code>), conversion rate, pipeline value, 6-week scheduled vs. completed SVG trend chart, stage distribution, and source performance table.</td>
+      </tr>
+      <tr>
+        <td><strong>Business / Workspace Separation</strong></td>
+        <td>Multi-tenant architecture with <code>business_memberships</code>, <code>X-Business-Id</code> header verification, owner-only workspace settings/demo-cleanup guards, and isolated per-business data queries.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <figure>
+    <img src="screenshots/02_overview_dashboard.png" alt="LeadPulse Overview Dashboard" />
+    <figcaption><strong>Figure 1:</strong> Overview Dashboard showing the 5-metric operational KPI strip, Immediate Attention Queue, Pipeline Composition bar, Recent Conversions, and Recent Activity.</figcaption>
+  </figure>
+
+  <!-- 7. SYSTEM ARCHITECTURE -->
+  <h1 class="sec"><span class="num">07</span>System Architecture</h1>
+  <p>
+    LeadPulse follows a clean three-tier web architecture with strict separation between presentation,
+    RESTful business logic, relational persistence, and external AI inference:
+  </p>
+  <ul>
+    <li><strong>Frontend Client (React + Vite + TypeScript + Tailwind CSS):</strong> Single-page application communicating with the backend via a centralized typed fetch client (<code>client/src/services/api.ts</code>). Uses Vite's <code>/api</code> proxy in local development and <code>VITE_API_URL</code> in production. Contains zero AI keys or database credentials.</li>
+    <li><strong>Backend API Server (Node.js + Express):</strong> Modular layered design (<code>routes → middleware → controllers → services → PostgreSQL pool</code>). Enforces JWT authentication, business membership resolution, owner RBAC, Zod request validation, Helmet security headers, CORS origin allowlisting, tiered rate limiting, and sensitive-value log redaction.</li>
+    <li><strong>Relational Database (PostgreSQL 19):</strong> Normalized schema managed through versioned SQL migrations (<code>server/migrations/</code>) with UUID primary keys, <code>TIMESTAMPTZ</code> timestamps, <code>JSONB</code> AI insight storage, and partial indexes for active leads and pending follow-ups.</li>
+    <li><strong>External AI Service (Google Gemini via <code>@google/genai</code>):</strong> Accessed exclusively by <code>server/src/services/aiService.js</code> using structured JSON output schemas, a 30-second request timeout, transient 503 retry handling, Zod output validation, and deterministic fallback logic.</li>
+  </ul>
+
+  <figure>
+    <svg viewBox="0 0 760 275" width="100%" xmlns="http://www.w3.org/2000/svg" style="display:block;background:#FFFFFF;border-radius:4px;">
+      <defs>
+        <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+        </marker>
+        <marker id="arrTeal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#0D7A5F"/>
+        </marker>
+      </defs>
+
+      <!-- Client Box -->
+      <rect x="16" y="40" width="195" height="190" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+      <rect x="16" y="40" width="195" height="32" rx="8" fill="#0B1220"/>
+      <rect x="16" y="64" width="195" height="8" fill="#0B1220"/>
+      <text x="113" y="60" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="700" font-family="Inter, sans-serif">Frontend SPA (Vercel)</text>
+      <text x="28" y="92" fill="#111827" font-size="9.5" font-weight="600">React 18 · TypeScript · Vite</text>
+      <text x="28" y="108" fill="#4B5563" font-size="8.5">• Tailwind CSS Design System</text>
+      <text x="28" y="123" fill="#4B5563" font-size="8.5">• 10 Views + Global Search (/)</text>
+      <text x="28" y="138" fill="#4B5563" font-size="8.5">• AuthContext (JWT in Storage)</text>
+      <text x="28" y="153" fill="#4B5563" font-size="8.5">• Typed REST Client (api.ts)</text>
+      <rect x="28" y="172" width="171" height="44" rx="5" fill="#ECFDF5" stroke="#A7F3D0"/>
+      <text x="113" y="190" text-anchor="middle" fill="#065F46" font-size="8.5" font-weight="600">Zero Secrets Bundled</text>
+      <text x="113" y="204" text-anchor="middle" fill="#047857" font-size="7.8">Manual copy &amp; send workflow</text>
+
+      <!-- Arrow Client -> Server -->
+      <line x1="211" y1="135" x2="263" y2="135" stroke="#475569" stroke-width="1.6" marker-end="url(#arr)"/>
+      <text x="237" y="125" text-anchor="middle" fill="#475569" font-size="7.8" font-family="JetBrains Mono, monospace">HTTPS</text>
+      <text x="237" y="149" text-anchor="middle" fill="#475569" font-size="7.5" font-family="JetBrains Mono, monospace">Bearer JWT</text>
+
+      <!-- Backend Box -->
+      <rect x="267" y="22" width="245" height="226" rx="8" fill="#FFFFFF" stroke="#0D7A5F" stroke-width="1.6"/>
+      <rect x="267" y="22" width="245" height="32" rx="8" fill="#0D7A5F"/>
+      <rect x="267" y="46" width="245" height="8" fill="#0D7A5F"/>
+      <text x="389" y="42" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="700">Backend API (Node.js + Express)</text>
+
+      <rect x="280" y="64" width="219" height="46" rx="5" fill="#F6F7F9" stroke="#E6E8EC"/>
+      <text x="289" y="80" fill="#111827" font-size="8.8" font-weight="600">Security &amp; Validation Middleware</text>
+      <text x="289" y="94" fill="#4B5563" font-size="7.8">Helmet · CORS · Rate Limiters · HS256 JWT</text>
+      <text x="289" y="105" fill="#4B5563" font-size="7.8">Workspace Isolation · RBAC · Zod Schemas</text>
+
+      <rect x="280" y="118" width="219" height="62" rx="5" fill="#F6F7F9" stroke="#E6E8EC"/>
+      <text x="289" y="134" fill="#111827" font-size="8.8" font-weight="600">Domain Services</text>
+      <text x="289" y="148" fill="#4B5563" font-size="7.8">• Lead &amp; Interaction Service</text>
+      <text x="289" y="160" fill="#4B5563" font-size="7.8">• Follow-up Planner &amp; Analytics</text>
+      <text x="289" y="172" fill="#4B5563" font-size="7.8">• Gap Radar &amp; Priority Engine (0–100)</text>
+
+      <rect x="280" y="188" width="219" height="48" rx="5" fill="#ECFDF5" stroke="#A7F3D0"/>
+      <text x="289" y="204" fill="#065F46" font-size="8.8" font-weight="600">AI Service + Fallback Engine</text>
+      <text x="289" y="218" fill="#047857" font-size="7.8">30s Timeout · 503 Retry · Zod Output Gate</text>
+      <text x="289" y="229" fill="#047857" font-size="7.8">Server-only GEMINI_API_KEY + Log Redaction</text>
+
+      <!-- Arrow Server -> Postgres -->
+      <line x1="512" y1="88" x2="564" y2="88" stroke="#475569" stroke-width="1.6" marker-end="url(#arr)"/>
+      <text x="538" y="79" text-anchor="middle" fill="#475569" font-size="7.5" font-family="JetBrains Mono, monospace">pg TLS</text>
+
+      <!-- PostgreSQL Box -->
+      <rect x="568" y="22" width="176" height="122" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+      <rect x="568" y="22" width="176" height="30" rx="8" fill="#131D33"/>
+      <rect x="568" y="44" width="176" height="8" fill="#131D33"/>
+      <text x="656" y="41" text-anchor="middle" fill="#FFFFFF" font-size="10.5" font-weight="700">PostgreSQL 19</text>
+      <text x="580" y="69" fill="#374151" font-size="8">• users &amp; businesses</text>
+      <text x="580" y="83" fill="#374151" font-size="8">• business_memberships</text>
+      <text x="580" y="97" fill="#374151" font-size="8">• leads (is_demo, archived_at)</text>
+      <text x="580" y="111" fill="#374151" font-size="8">• interactions &amp; follow_ups</text>
+      <text x="580" y="125" fill="#374151" font-size="8">• ai_insights (JSONB)</text>
+
+      <!-- Arrow Server -> Gemini -->
+      <line x1="512" y1="210" x2="564" y2="210" stroke="#0D7A5F" stroke-width="1.6" marker-end="url(#arrTeal)"/>
+      <text x="538" y="201" text-anchor="middle" fill="#0D7A5F" font-size="7.5" font-family="JetBrains Mono, monospace">SDK</text>
+
+      <!-- Gemini Box -->
+      <rect x="568" y="162" width="176" height="86" rx="8" fill="#ECFDF5" stroke="#0D7A5F" stroke-width="1.4"/>
+      <text x="656" y="184" text-anchor="middle" fill="#065F46" font-size="10.5" font-weight="700">Google Gemini API</text>
+      <text x="656" y="200" text-anchor="middle" fill="#047857" font-size="8.3" font-family="JetBrains Mono, monospace">@google/genai v1.52.0</text>
+      <text x="656" y="216" text-anchor="middle" fill="#065F46" font-size="8">Model: gemini-3.5-flash-lite</text>
+      <text x="656" y="231" text-anchor="middle" fill="#047857" font-size="7.8">Structured JSON Schema Mode</text>
+    </svg>
+    <figcaption><strong>Figure 2:</strong> Three-tier system architecture isolating database access and Gemini API credentials exclusively on the Express backend.</figcaption>
+  </figure>
+
+  <!-- 8. TECHNOLOGY STACK -->
+  <h1 class="sec"><span class="num">08</span>Technology Stack</h1>
+  <table>
+    <thead>
+      <tr>
+        <th style="width:18%;">Layer</th>
+        <th style="width:32%;">Technologies</th>
+        <th>Purpose in LeadPulse</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Frontend</strong></td>
+        <td>React 18, TypeScript, Vite 6, Tailwind CSS 3, React Router 6, Lucide Icons</td>
+        <td>Responsive multi-page B2B SaaS interface, type-safe API integration, client routing, and production SPA bundle.</td>
+      </tr>
+      <tr>
+        <td><strong>Backend</strong></td>
+        <td>Node.js 20+, Express 4, Morgan, CORS, Helmet</td>
+        <td>Modular REST API, HTTP security headers, request logging, and graceful shutdown handling.</td>
+      </tr>
+      <tr>
+        <td><strong>Database</strong></td>
+        <td>PostgreSQL 19, <code>pg</code> connection pool, SQL migrations</td>
+        <td>Normalized ACID persistence, UUID keys, timezone-aware <code>TIMESTAMPTZ</code> queries, and <code>JSONB</code> AI history storage.</td>
+      </tr>
+      <tr>
+        <td><strong>AI Integration</strong></td>
+        <td>Google <code>@google/genai</code> SDK (<code>v1.52.0</code>), <code>gemini-3.5-flash-lite</code></td>
+        <td>Server-side structured customer analysis and tone/channel-specific follow-up message generation with deterministic fallback.</td>
+      </tr>
+      <tr>
+        <td><strong>Validation &amp; Security</strong></td>
+        <td>Zod, <code>bcryptjs</code>, <code>jsonwebtoken</code> (HS256), <code>express-rate-limit</code></td>
+        <td>Strict request/AI-response schema validation, password hashing, stateless JWT authentication, and brute-force/API throttling.</td>
+      </tr>
+      <tr>
+        <td><strong>Testing &amp; QA</strong></td>
+        <td>Vitest, Supertest, Playwright (<code>playwright-core</code>)</td>
+        <td>Automated API/DB integration tests and headless Chromium end-to-end browser verification across desktop, tablet, and mobile.</td>
+      </tr>
+      <tr>
+        <td><strong>Deployment</strong></td>
+        <td>Vercel (<code>vercel.json</code>), Render / Railway (<code>render.yaml</code>), Managed Postgres</td>
+        <td>Zero-config SPA rewrites for React Router and automated migration-before-start backend service configuration.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- 9. IMPLEMENTATION METHODOLOGY (NEW) -->
+  <h1 class="sec"><span class="num">09</span>Implementation Methodology</h1>
+  <p>
+    LeadPulse was built incrementally across seven engineering stages, keeping backend persistence, business rules,
+    UI workflows, and verification tightly coupled:
+  </p>
+  <ol>
+    <li><strong>Requirements analysis &amp; problem definition:</strong> Scoped the system around small-team lead recovery rather than full CRM complexity, defining strict separation between past interactions and future scheduled follow-ups plus manual-only outbound messaging.</li>
+    <li><strong>System architecture &amp; database design:</strong> Designed the normalized seven-table PostgreSQL schema (<code>001_initial_schema.sql</code>), multi-tenant <code>business_memberships</code> model, and layered REST service boundaries.</li>
+    <li><strong>Backend development (Node.js, Express, PostgreSQL):</strong> Implemented domain services for leads, chronological interactions, follow-ups, timezone-aware gap detection, explainable priority scoring, and analytics using parameterized <code>pg</code> queries.</li>
+    <li><strong>Frontend development (React, Vite, TypeScript, Tailwind CSS):</strong> Built the ten-page SPA (<code>Overview</code>, <code>Leads</code>, <code>LeadDetail</code>, <code>Radar</code>, <code>FollowUps</code>, <code>AiInsights</code>, <code>Analytics</code>, <code>Settings</code>, <code>Login</code>, <code>Register</code>), global search, and responsive layouts across desktop, tablet, and mobile breakpoints.</li>
+    <li><strong>Gemini API integration:</strong> Integrated the official <code>@google/genai</code> SDK behind server-side endpoints with structured JSON schemas, Zod output validation, and a deterministic fallback mode when no API key is configured.</li>
+    <li><strong>Authentication, authorization, workspace isolation &amp; validation:</strong> Added <code>bcryptjs</code> password hashing, HS256-pinned JWT auth, <code>X-Business-Id</code> membership checks, owner-only workspace guards, Helmet/CORS/rate-limiter middleware, and Zod validation across all inputs.</li>
+    <li><strong>Functional testing, security checks &amp; browser-based E2E verification:</strong> Validated the complete stack through Vitest + Supertest API/DB suites, cross-tenant security tests, live Gemini API checks, frontend production builds, and headless Playwright browser E2E runs against PostgreSQL.</li>
+  </ol>
+
+  <!-- 10. APPLICATION WORKFLOW -->
+  <h1 class="sec"><span class="num">10</span>Application Workflow</h1>
+  <p>
+    Every screen in LeadPulse maps directly to a five-stage operational recovery loop that turns neglected
+    enquiries into documented, timely customer conversations:
+  </p>
+
+  <figure>
+    <svg viewBox="0 0 760 110" width="100%" xmlns="http://www.w3.org/2000/svg" style="display:block;background:#FFFFFF;border-radius:4px;">
+      <defs>
+        <marker id="wfArr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#0D7A5F"/>
+        </marker>
+      </defs>
+      <g font-family="Inter, sans-serif">
+        <rect x="8" y="14" width="132" height="82" rx="6" fill="#FEF2F2" stroke="#FECACA"/>
+        <text x="74" y="34" text-anchor="middle" fill="#991B1B" font-size="8" font-weight="700">1. FIND OVERLOOKED</text>
+        <text x="74" y="48" text-anchor="middle" fill="#111827" font-size="9" font-weight="600">Gap Radar</text>
+        <text x="74" y="64" text-anchor="middle" fill="#4B5563" font-size="7.5">Flags overdue tasks</text>
+        <text x="74" y="76" text-anchor="middle" fill="#4B5563" font-size="7.5">&amp; stale silent leads</text>
+
+        <line x1="140" y1="55" x2="158" y2="55" stroke="#0D7A5F" stroke-width="1.6" marker-end="url(#wfArr)"/>
+
+        <rect x="161" y="14" width="132" height="82" rx="6" fill="#F8FAFC" stroke="#CBD5E1"/>
+        <text x="227" y="34" text-anchor="middle" fill="#0B1220" font-size="8" font-weight="700">2. UNDERSTAND</text>
+        <text x="227" y="48" text-anchor="middle" fill="#111827" font-size="9" font-weight="600">Lead Workspace</text>
+        <text x="227" y="64" text-anchor="middle" fill="#4B5563" font-size="7.5">Chronological history</text>
+        <text x="227" y="76" text-anchor="middle" fill="#4B5563" font-size="7.5">&amp; priority evidence</text>
+
+        <line x1="293" y1="55" x2="311" y2="55" stroke="#0D7A5F" stroke-width="1.6" marker-end="url(#wfArr)"/>
+
+        <rect x="314" y="14" width="132" height="82" rx="6" fill="#ECFDF5" stroke="#A7F3D0"/>
+        <text x="380" y="34" text-anchor="middle" fill="#065F46" font-size="8" font-weight="700">3. RECOMMEND</text>
+        <text x="380" y="48" text-anchor="middle" fill="#111827" font-size="9" font-weight="600">Gemini Analysis</text>
+        <text x="380" y="64" text-anchor="middle" fill="#047857" font-size="7.5">Extracts open questions</text>
+        <text x="380" y="76" text-anchor="middle" fill="#047857" font-size="7.5">&amp; next best action</text>
+
+        <line x1="446" y1="55" x2="464" y2="55" stroke="#0D7A5F" stroke-width="1.6" marker-end="url(#wfArr)"/>
+
+        <rect x="467" y="14" width="132" height="82" rx="6" fill="#F8FAFC" stroke="#CBD5E1"/>
+        <text x="533" y="34" text-anchor="middle" fill="#0B1220" font-size="8" font-weight="700">4. PREPARE REPLY</text>
+        <text x="533" y="48" text-anchor="middle" fill="#111827" font-size="9" font-weight="600">Message Composer</text>
+        <text x="533" y="64" text-anchor="middle" fill="#4B5563" font-size="7.5">Tone &amp; channel draft;</text>
+        <text x="533" y="76" text-anchor="middle" fill="#4B5563" font-size="7.5">owner edits &amp; copies</text>
+
+        <line x1="599" y1="55" x2="617" y2="55" stroke="#0D7A5F" stroke-width="1.6" marker-end="url(#wfArr)"/>
+
+        <rect x="620" y="14" width="132" height="82" rx="6" fill="#0B1220" stroke="#1E293B"/>
+        <text x="686" y="34" text-anchor="middle" fill="#34D399" font-size="8" font-weight="700">5. RECORD OUTCOME</text>
+        <text x="686" y="48" text-anchor="middle" fill="#FFFFFF" font-size="9" font-weight="600">Audit &amp; Reset Gap</text>
+        <text x="686" y="64" text-anchor="middle" fill="#CBD5E1" font-size="7.5">Record as Sent or</text>
+        <text x="686" y="76" text-anchor="middle" fill="#CBD5E1" font-size="7.5">complete task + log</text>
+      </g>
+    </svg>
+    <figcaption><strong>Figure 3:</strong> End-to-end LeadPulse operational workflow from gap detection to owner-verified outreach logging.</figcaption>
+  </figure>
+
+  <ol>
+    <li><strong>Find overlooked customer:</strong> The Overview dashboard and Follow-up Gap Radar rank active enquiries needing immediate attention so the owner starts with the highest-urgency gap.</li>
+    <li><strong>Understand context:</strong> Opening the Lead Workspace presents customer attributes, the rule-based Priority Breakdown, past interactions in chronological order, and scheduled follow-ups in separate tabs.</li>
+    <li><strong>Recommend action:</strong> Clicking <em>Analyze Lead</em> sends only the lead's recorded business context, interactions, and pending tasks to the backend Gemini service to surface unresolved questions and a concrete next action.</li>
+    <li><strong>Prepare communication:</strong> The Follow-up Message Composer generates an email or WhatsApp/call draft in the owner's chosen tone (<code>professional</code>, <code>friendly</code>, <code>concise</code>, or <code>persuasive</code>), editable inline before copying.</li>
+    <li><strong>Record outcome:</strong> After manually sending the message externally, the owner clicks <em>Record as Sent</em> (or completes the scheduled follow-up with an outcome), automatically logging an outbound interaction and clearing the lead's stale gap.</li>
+  </ol>
+
+  <figure>
+    <img src="screenshots/03_leads_directory.png" alt="Leads Directory Table" />
+    <figcaption><strong>Figure 4:</strong> Leads Directory supporting stage tabs, live search, real/sample scope filtering, multi-column sorting, and inline priority meters.</figcaption>
+  </figure>
+
+  <!-- 11. DATASET INFORMATION (NEW) -->
+  <h1 class="sec"><span class="num">11</span>Dataset Information</h1>
+  <p>
+    LeadPulse stores operational enquiry records in PostgreSQL and ships with an optional development seed script
+    (<code>server/src/db/seed.js</code>) that populates a fictional sample workspace (<em>Apex Craft Advisory</em>)
+    for evaluation and demonstration.
+  </p>
+  <table>
+    <thead>
+      <tr>
+        <th style="width:26%;">Dataset Entity</th>
+        <th style="width:14%;">Seed Count</th>
+        <th>Verified Database Fields Used</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Demonstration Leads</strong><br/>(<code>leads</code>, <code>is_demo = TRUE</code>)</td>
+        <td><code>20</code> leads<br/>(2 new, 6 contacted, 6 interested, 1 on_hold, 3 converted, 2 lost)</td>
+        <td><code>id</code>, <code>business_id</code>, <code>created_by</code>, <code>name</code>, <code>email</code>, <code>phone</code>, <code>source</code>, <code>interested_service</code>, <code>notes</code>, <code>status</code>, <code>estimated_value</code>, <code>is_demo</code>, <code>archived_at</code>, <code>created_at</code>, <code>updated_at</code>.</td>
+      </tr>
+      <tr>
+        <td><strong>Interaction Records</strong><br/>(<code>interactions</code>)</td>
+        <td><code>28</code> records</td>
+        <td><code>id</code>, <code>business_id</code>, <code>lead_id</code>, <code>recorded_by</code>, <code>interaction_type</code>, <code>direction</code>, <code>summary</code>, <code>occurred_at</code>, <code>created_at</code>.</td>
+      </tr>
+      <tr>
+        <td><strong>Follow-up Tasks</strong><br/>(<code>follow_ups</code>)</td>
+        <td><code>13</code> records</td>
+        <td><code>id</code>, <code>business_id</code>, <code>lead_id</code>, <code>created_by</code>, <code>title</code>, <code>notes</code>, <code>channel</code>, <code>scheduled_at</code>, <code>status</code>, <code>outcome</code>, <code>completed_at</code>, <code>cancelled_at</code>.</td>
+      </tr>
+      <tr>
+        <td><strong>Seeded AI Insights</strong><br/>(<code>ai_insights</code>)</td>
+        <td><code>4</code> records<br/>(<code>is_fallback = TRUE</code>)</td>
+        <td><code>id</code>, <code>business_id</code>, <code>lead_id</code>, <code>requested_by</code>, <code>insight_type</code>, <code>model_name</code>, <code>analysis_payload</code> (<code>JSONB</code>), <code>input_interaction_count</code>, <code>is_fallback</code>.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p>
+    LeadPulse uses this recorded database context for two distinct mechanisms:
+  </p>
+  <ul>
+    <li><strong>Rule-based lead priority scoring:</strong> Deterministic server-side heuristics (<code>priorityService.js</code>) inspect overdue follow-ups, interaction recency, lead status, and keyword matches in recorded notes/interactions to produce an explainable 0–100 attention score.</li>
+    <li><strong>Gemini-generated contextual analysis &amp; recommendations:</strong> Structured prompt bundles assembled from the lead's database record, chronological interactions, and pending follow-ups are evaluated by Gemini (or the rule-based fallback when unconfigured) to summarize context, flag unresolved questions, and draft outreach messages.</li>
+  </ul>
+
+  <div class="callout warn">
+    <strong>Dataset &amp; Modeling Scope:</strong> The 20 seeded leads are <strong>synthetic demonstration data</strong>
+    and do not represent real customers. LeadPulse contains <strong>no custom-trained machine learning model</strong>,
+    <strong>no labelled real-world conversion dataset</strong>, and <strong>no experimentally established
+    conversion-prediction accuracy</strong>. Accordingly, the priority score must be interpreted strictly as a
+    rule-based prioritization aid rather than a statistically validated conversion probability. Demo records
+    are flagged with <code>is_demo = TRUE</code>, filterable in Analytics, and removable in Settings.
+  </div>
+
+  <!-- 12. API INTEGRATIONS (NEW) -->
+  <h1 class="sec"><span class="num">12</span>API Integrations</h1>
+  <p>
+    LeadPulse separates its internal application REST API from its external generative AI integration so that
+    client browsers never hold privileged database or third-party API credentials.
+  </p>
+
+  <h2 class="sub">12.1 Internal REST API (Frontend ↔ Express Backend)</h2>
+  <p>
+    The React frontend communicates exclusively via JSON over HTTP(S) through <code>client/src/services/api.ts</code>,
+    attaching the user's Bearer JWT token on protected requests. Every route applies Zod schema validation
+    (<code>validate()</code>) and business-scoped PostgreSQL queries before returning structured JSON responses:
+  </p>
+  <table>
+    <thead>
+      <tr>
+        <th style="width:26%;">Endpoint Group</th>
+        <th style="width:32%;">Key Routes</th>
+        <th>Backend Processing &amp; Guards</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Health</strong></td>
+        <td><code>GET /api/health</code></td>
+        <td>Checks PostgreSQL connectivity (<code>SELECT 1</code>) and reports current <code>ai_mode</code> (<code>gemini</code> or <code>fallback</code>).</td>
+      </tr>
+      <tr>
+        <td><strong>Authentication</strong></td>
+        <td><code>POST /api/auth/register</code>, <code>POST /api/auth/login</code>, <code>GET /api/auth/me</code></td>
+        <td><code>authLimiter</code> rate limiting, Zod credential validation, <code>bcryptjs</code> verification, HS256 JWT issuance, and workspace membership lookup.</td>
+      </tr>
+      <tr>
+        <td><strong>Business Workspace</strong></td>
+        <td><code>GET /api/business</code>, <code>POST /api/business</code>, <code>PATCH /api/business</code>, <code>DELETE /api/business/demo-data</code></td>
+        <td>Resolves active workspace (<code>X-Business-Id</code> verified against memberships); mutations require <code>owner</code> role via <code>requireOwner</code>.</td>
+      </tr>
+      <tr>
+        <td><strong>Leads</strong></td>
+        <td><code>GET/POST /api/leads</code>, <code>GET/PATCH /api/leads/:id</code>, <code>POST /api/leads/:id/archive</code>, <code>/restore</code></td>
+        <td>Search, stage/archive/demo-scope filtering, dynamic priority enrichment, and partial-PATCH preservation of unedited fields.</td>
+      </tr>
+      <tr>
+        <td><strong>Interactions</strong></td>
+        <td><code>GET/POST /api/leads/:leadId/interactions</code>, <code>DELETE /api/interactions/:id</code></td>
+        <td>Verifies lead ownership within <code>req.business.id</code> and records chronological past touchpoints.</td>
+      </tr>
+      <tr>
+        <td><strong>Follow-ups</strong></td>
+        <td><code>GET/POST /api/follow-ups</code>, <code>PATCH /api/follow-ups/:id</code>, <code>POST .../complete</code>, <code>.../cancel</code></td>
+        <td>Transactional completion (with optional automatic outbound interaction creation) and schedule status updates.</td>
+      </tr>
+      <tr>
+        <td><strong>Radar &amp; Analytics</strong></td>
+        <td><code>GET /api/radar</code>, <code>GET /api/overview</code>, <code>GET /api/analytics</code></td>
+        <td>Timezone-aware radar classification, KPI aggregation, 6-week trend queries, and real-vs-demo scope filtering.</td>
+      </tr>
+      <tr>
+        <td><strong>AI Endpoints</strong></td>
+        <td><code>GET /api/ai/status</code>, <code>GET /api/ai/insights</code>, <code>POST /api/ai/leads/:leadId/analyze</code>, <code>/draft</code>, <code>/record-sent</code></td>
+        <td><code>aiLimiter</code> throttling, server-side Gemini/fallback execution, Zod response verification, and manual send logging.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2 class="sub">12.2 External Google Gemini API</h2>
+  <p>
+    External AI inference is encapsulated in <code>server/src/services/aiService.js</code> using the official
+    <code>@google/genai</code> SDK (<code>v1.52.0</code>) configured via server-only environment variables
+    (<code>GEMINI_API_KEY</code> and <code>GEMINI_MODEL</code>, defaulting to <code>gemini-3.5-flash-lite</code>).
+    Gemini is invoked for lead context analysis, next-best-action recommendations, and tone/channel-specific
+    email and WhatsApp draft generation. All generated outputs are reviewed by the business owner before any
+    external communication occurs, and requests are subject to external Gemini API availability, latency, and
+    account quota limits.
+  </p>
+
+  <div class="callout warn">
+    <strong>Messaging Delivery Boundary:</strong> WhatsApp and email messages generated in LeadPulse are
+    drafted strictly for <strong>manual review, copying, and sending</strong> by the business owner. There is
+    <strong>no live WhatsApp Business, Gmail, or SMTP sending integration</strong> in the current version, and
+    LeadPulse never automatically delivers outbound messages to customers.
+  </div>
+
+  <!-- 13. AI IMPLEMENTATION -->
+  <h1 class="sec"><span class="num">13</span>AI Implementation</h1>
+  <p>
+    LeadPulse treats AI as a structured, auditable assistant rather than an unconstrained chatbot, enforcing strict
+    grounding and output validation around every inference call:
+  </p>
+  <ul>
+    <li><strong>Context-based grounding:</strong> <code>buildLeadContextBundle()</code> assembles the business profile (name, industry, preferred tone, timezone), lead fields, chronologically ordered interactions, and pending follow-ups. System instructions strictly forbid inventing conversations, dates, or promises, instructing the model to state <em>"Insufficient information"</em> or return empty arrays when evidence is absent.</li>
+    <li><strong>Structured schemas &amp; Zod output gate:</strong> Requests pass <code>responseMimeType: 'application/json'</code> alongside explicit <code>responseSchema</code> definitions (<code>ANALYSIS_RESPONSE_SCHEMA</code> and <code>DRAFT_RESPONSE_SCHEMA</code>). Returned JSON is stripped of any optional markdown fences and validated by <code>aiAnalysisSchema</code> or <code>aiMessageDraftSchema</code> before persistence. Malformed or schema-invalid outputs return HTTP <code>502 AI_INVALID_RESPONSE</code> without persisting invalid records.</li>
+    <li><strong>Resilience &amp; honest fallback:</strong> Upstream Gemini calls enforce a 30-second timeout, a single 1-second transient retry on HTTP <code>503</code> demand spikes, clean HTTP <code>429</code>/<code>503</code> error mapping, and deterministic rule-based fallback (<code>is_fallback = TRUE</code>, explicitly labeled in the UI as <em>Fallback Rule Engine</em>) when <code>GEMINI_API_KEY</code> is absent.</li>
+    <li><strong>Owner review workflow:</strong> Every draft remains editable in the composer, is copied manually by the owner, and is logged to interaction history only upon explicit confirmation via <em>Record as Sent</em>.</li>
+  </ul>
+
+  <figure>
+    <img src="screenshots/05_lead_detail_workspace.png" alt="Lead Detail Workspace and AI Composer" />
+    <figcaption><strong>Figure 5:</strong> Lead Detail Workspace separating Customer Record and Priority Breakdown (left) from AI Customer Intelligence and the manual Follow-up Message Composer (right).</figcaption>
+  </figure>
+  <figure>
+    <img src="screenshots/07_ai_insights.png" alt="AI Insights Dossiers" />
+    <figcaption><strong>Figure 6:</strong> AI Insights page displaying Live Gemini Engine status and two-column dossiers separating recorded customer facts from AI recommendations.</figcaption>
+  </figure>
+
+  <!-- 14. PRIORITY SCORING & RADAR -->
+  <h1 class="sec"><span class="num">14</span>Priority Scoring and Follow-up Radar</h1>
+  <p>
+    The Follow-up Gap Radar (<code>server/src/services/radarService.js</code>) evaluates active, non-archived
+    leads excluding terminal or paused statuses (<code>converted</code>, <code>lost</code>, <code>on_hold</code>).
+    Each qualifying lead is placed into at most one mutually exclusive category to prevent duplicate alerts:
+  </p>
+  <ul>
+    <li><strong>Overdue Follow-up (<code>overdue_follow_up</code>):</strong> The lead has one or more pending follow-ups whose <code>scheduled_at</code> timestamp is earlier than the current time.</li>
+    <li><strong>Stale Lead (<code>stale_lead</code>):</strong> The lead has zero pending follow-ups and its latest meaningful interaction (excluding internal notes)—or creation time if none exist—exceeds the business's configured <code>follow_up_interval_days</code> (default 3 days).</li>
+    <li><strong>Upcoming Follow-up (<code>upcoming_follow_up</code>):</strong> The lead has no overdue tasks and its next pending follow-up falls within the configured <code>upcoming_window_days</code> (default 3 days) evaluated in the business's IANA timezone.</li>
+  </ul>
+
+  <p>
+    Concurrently, <code>calculateLeadPriority()</code> computes an explainable 0–100 priority score (capped at 100;
+    <strong>High</strong>: 70–100, <strong>Medium</strong>: 40–69, <strong>Low</strong>: 0–39) using transparent heuristic weights:
+  </p>
+  <table>
+    <thead>
+      <tr>
+        <th>Priority Rule</th>
+        <th style="width:12%;">Weight</th>
+        <th>Trigger Condition &amp; Recorded Evidence</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Scheduled follow-up overdue</td>
+        <td><code>+30</code></td>
+        <td>At least one pending follow-up has passed its scheduled deadline.</td>
+      </tr>
+      <tr>
+        <td>No meaningful interaction within interval</td>
+        <td><code>+20</code></td>
+        <td>Elapsed time since latest non-internal interaction (or creation) meets or exceeds <code>follow_up_interval_days</code>.</td>
+      </tr>
+      <tr>
+        <td>Strong purchase interest supported by evidence</td>
+        <td><code>+15</code></td>
+        <td>Lead status is <code>interested</code> with recorded evidence, or notes/interactions show readiness to proceed.</td>
+      </tr>
+      <tr>
+        <td>Asked about pricing, demo, or availability</td>
+        <td><code>+10</code></td>
+        <td>Recorded text or AI-extracted interest mentions pricing, quotes, packages, demos, or slot availability.</td>
+      </tr>
+      <tr>
+        <td>Relevant unresolved question</td>
+        <td><code>+10</code></td>
+        <td>Latest inbound message asks a question not yet followed by an outbound reply, or AI flagged unresolved questions.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="callout warn">
+    <strong>Methodological Disclaimer:</strong> Priority scores are transparent, rule-based prioritization aids
+    derived from initial product heuristics. They are <strong>not</strong> statistically calibrated conversion
+    probabilities and are accompanied by an explicit disclaimer in both API responses and the UI.
+  </div>
+
+  <figure>
+    <img src="screenshots/04_followup_gap_radar.png" alt="Follow-up Gap Radar" />
+    <figcaption><strong>Figure 7:</strong> Follow-up Gap Radar showing the 4-segment urgency rail, overdue/stale lead rows, elapsed waiting times, and itemized priority weight chips.</figcaption>
+  </figure>
+
+  <!-- 15. DATABASE DESIGN -->
+  <h1 class="sec"><span class="num">15</span>Database Design</h1>
+  <p>
+    LeadPulse uses PostgreSQL 19 with a normalized schema defined in <code>server/migrations/001_initial_schema.sql</code>.
+    All primary keys are server-generated UUIDs (<code>gen_random_uuid()</code>), all timestamps use
+    <code>TIMESTAMPTZ</code>, and <code>updated_at</code> columns are maintained via database triggers.
+  </p>
+  <table>
+    <thead>
+      <tr>
+        <th style="width:22%;">Table</th>
+        <th>Key Columns &amp; Constraints</th>
+        <th>Relationships &amp; Role</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>users</code></td>
+        <td><code>id</code>, <code>full_name</code>, <code>email</code> (unique case-insensitive index), <code>password_hash</code></td>
+        <td>Stores registered user accounts and bcrypt password hashes.</td>
+      </tr>
+      <tr>
+        <td><code>businesses</code></td>
+        <td><code>id</code>, <code>name</code>, <code>industry</code>, <code>timezone</code>, <code>currency</code>, <code>preferred_tone</code>, <code>follow_up_interval_days</code>, <code>upcoming_window_days</code></td>
+        <td>Isolated tenant workspace configuration governing radar intervals, formatting, and AI tone defaults.</td>
+      </tr>
+      <tr>
+        <td><code>business_memberships</code></td>
+        <td><code>id</code>, <code>business_id</code>, <code>user_id</code>, <code>role</code> (<code>owner</code> | <code>member</code>), unique <code>(business_id, user_id)</code></td>
+        <td>Many-to-many join between users and businesses with role-based access control.</td>
+      </tr>
+      <tr>
+        <td><code>leads</code></td>
+        <td><code>id</code>, <code>business_id</code>, <code>name</code>, <code>email</code>, <code>phone</code>, <code>source</code>, <code>status</code>, <code>estimated_value</code> (&ge; 0), <code>is_demo</code>, <code>archived_at</code></td>
+        <td>Core enquiry records scoped to <code>business_id</code> with partial indexes on active status and demo isolation.</td>
+      </tr>
+      <tr>
+        <td><code>interactions</code></td>
+        <td><code>id</code>, <code>business_id</code>, <code>lead_id</code>, <code>recorded_by</code>, <code>interaction_type</code>, <code>direction</code>, <code>summary</code>, <code>occurred_at</code></td>
+        <td>Chronological past communication history, kept strictly separate from future scheduled tasks.</td>
+      </tr>
+      <tr>
+        <td><code>follow_ups</code></td>
+        <td><code>id</code>, <code>business_id</code>, <code>lead_id</code>, <code>title</code>, <code>channel</code>, <code>scheduled_at</code>, <code>status</code>, <code>outcome</code>, <code>completed_at</code>, <code>cancelled_at</code></td>
+        <td>Planned outreach tasks indexed for fast pending schedule lookups per business and lead.</td>
+      </tr>
+      <tr>
+        <td><code>ai_insights</code></td>
+        <td><code>id</code>, <code>business_id</code>, <code>lead_id</code>, <code>insight_type</code>, <code>model_name</code>, <code>analysis_payload</code> (<code>JSONB</code>), <code>is_fallback</code></td>
+        <td>Persists every validated Gemini or fallback lead analysis and generated message draft for auditability.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <figure>
+    <img src="screenshots/08_analytics_dashboard.png" alt="Analytics Dashboard" />
+    <figcaption><strong>Figure 8:</strong> Analytics Dashboard displaying real-vs-demo scope controls, 6-week scheduled vs. completed trend chart, stage share, and source performance.</figcaption>
+  </figure>
+
+  <!-- 16. SECURITY & DATA PROTECTION -->
+  <h1 class="sec"><span class="num">16</span>Security and Data Protection</h1>
+  <ul>
+    <li><strong>Authentication &amp; password hashing:</strong> Passwords are hashed with <code>bcryptjs</code> (cost factor 10) and never returned in API responses. Stateless session tokens are signed and verified using <code>jsonwebtoken</code> pinned exclusively to <code>HS256</code>. Production startup fails fast if <code>JWT_SECRET</code> is missing, shorter than 32 characters, or still a placeholder.</li>
+    <li><strong>Multi-tenant workspace isolation:</strong> Every authenticated request resolves the user's membership in <code>authenticate</code>. Optional <code>X-Business-Id</code> headers are validated as UUIDs and verified against <code>business_memberships</code> (returning <code>403 FORBIDDEN_BUSINESS</code> otherwise). Every SQL query filters strictly by <code>req.business.id</code>.</li>
+    <li><strong>Role-based access control:</strong> Workspace-mutating administrative routes (<code>PATCH /api/business</code> and <code>DELETE /api/business/demo-data</code>) enforce <code>requireOwner</code> (<code>403 OWNER_REQUIRED</code> for non-owner members).</li>
+    <li><strong>Input validation &amp; SQL safety:</strong> All route parameters, query parameters, and JSON bodies are parsed through Zod schemas before reaching controllers, and all PostgreSQL queries use parameterized placeholders (<code>$1</code>, <code>$2</code>, ...).</li>
+    <li><strong>HTTP &amp; transport defenses:</strong> Express enables <code>helmet()</code> security headers, a strict <code>CORS_ORIGIN</code> allowlist (returning <code>403 CORS_FORBIDDEN</code> for disallowed origins), 1 MB JSON body limits with clean <code>400 INVALID_JSON</code> error handling, and tiered rate limiting (<code>authLimiter</code>, <code>aiLimiter</code>, and global <code>apiLimiter</code>).</li>
+    <li><strong>API key &amp; log protection:</strong> <code>GEMINI_API_KEY</code> is loaded solely on the backend, never exposed in frontend code or API payloads, and structured logger utility <code>redactSensitive()</code> scrubs sensitive keys, <code>AIza...</code> strings, <code>Bearer</code> tokens, and query-string secrets from logs.</li>
+  </ul>
+
+  <!-- 17. CHALLENGES FACED AND SOLUTIONS (NEW) -->
+  <h1 class="sec"><span class="num">17</span>Challenges Faced and Solutions</h1>
+
+  <div class="challenge-card">
+    <div class="challenge-title">1. Partial Update Handling in Lead Validation</div>
+    <p><strong>Problem:</strong> In <code>leadValidators.js</code>, optional <code>email</code> and <code>phone</code> fields originally used <code>.optional().transform((val) =&gt; (val === '' || val === undefined ? null : val))</code>, which turned omitted fields (<code>undefined</code>) into <code>null</code> during partial <code>PATCH /api/leads/:id</code> requests.</p>
+    <p><strong>Why It Mattered:</strong> Changing a lead's status from the Lead Detail dropdown sent <code>{ status }</code> without <code>email</code> or <code>phone</code>, silently overwriting existing customer contact fields in PostgreSQL with <code>NULL</code>.</p>
+    <p><strong>Solution &amp; Verification:</strong> Separated empty-string-to-null normalization from optionality (<code>nullableEmail</code> / <code>nullablePhone</code> applied before <code>.optional()</code>) and verified via regression assertions in <code>server/tests/leads.test.js</code> and Playwright E2E checks against PostgreSQL.</p>
+  </div>
+
+  <div class="challenge-card">
+    <div class="challenge-title">2. Multi-Tenant Data Isolation &amp; Workspace RBAC</div>
+    <p><strong>Problem:</strong> Supporting multi-business memberships via <code>X-Business-Id</code> while guaranteeing that users cannot read, modify, or run AI actions on another tenant's leads, interactions, or follow-ups—or alter workspace settings as a non-owner member.</p>
+    <p><strong>Why It Mattered:</strong> Any missed <code>business_id</code> filter or unverified header would leak confidential customer enquiries across accounts.</p>
+    <p><strong>Solution &amp; Verification:</strong> Enforced membership lookup on <code>X-Business-Id</code> in <code>authenticate</code>, scoped every service query to <code>req.business.id</code>, added <code>requireOwner</code> to workspace mutations/demo deletion, and verified across all endpoints in <code>server/tests/isolation.test.js</code> and <code>server/tests/security.test.js</code>.</p>
+  </div>
+
+  <div class="challenge-card">
+    <div class="challenge-title">3. Gemini Model Availability &amp; Compatibility</div>
+    <p><strong>Problem:</strong> During live Gemini API testing, the initially configured <code>gemini-2.5-flash</code> model returned HTTP <code>404 NOT_FOUND</code> from Google's API indicating it was no longer available to new users, recommending <code>gemini-3.5-flash-lite</code>.</p>
+    <p><strong>Why It Mattered:</strong> Live AI analysis and drafting requests failed with <code>503 AI_UNAVAILABLE</code> despite a valid API key.</p>
+    <p><strong>Solution &amp; Verification:</strong> Verified available models via <code>ai.models.list()</code>, confirmed structured JSON schema compatibility on <code>gemini-3.5-flash-lite</code>, updated configuration defaults (<code>env.js</code>, <code>.env.example</code>, <code>render.yaml</code>, docs), and verified 4 live calls returning HTTP <code>201</code> with <code>is_fallback = false</code>.</p>
+  </div>
+
+  <div class="challenge-card">
+    <div class="challenge-title">4. AI Response Reliability &amp; Schema Integrity</div>
+    <p><strong>Problem:</strong> Generative model outputs can occasionally arrive wrapped in markdown code fences or violate expected enum/length constraints.</p>
+    <p><strong>Why It Mattered:</strong> Persisting malformed JSON or invalid enum values would break frontend rendering and pollute <code>ai_insights</code> history.</p>
+    <p><strong>Solution &amp; Verification:</strong> Configured Gemini <code>responseSchema</code> alongside <code>parseJsonResponse()</code> fence stripping and strict Zod gates (<code>aiAnalysisSchema</code>, <code>aiMessageDraftSchema</code>); malformed or schema-invalid outputs return <code>502 AI_INVALID_RESPONSE</code> without database writes, verified in <code>server/tests/ai.test.js</code>.</p>
+  </div>
+
+  <div class="challenge-card">
+    <div class="challenge-title">5. External API Availability &amp; Honest Fallback</div>
+    <p><strong>Problem:</strong> Live testing surfaced transient upstream HTTP <code>503</code> demand spikes, and environments without an API key still need usable workflows without misleading users into thinking rule outputs came from Gemini.</p>
+    <p><strong>Why It Mattered:</strong> Unhandled upstream hangs degrade UX, while unlabeled fallback outputs misrepresent system capabilities.</p>
+    <p><strong>Solution &amp; Verification:</strong> Added a 30-second timeout, a single 1-second retry on upstream <code>503</code>, explicit <code>429</code>/<code>503</code> error mapping, secret-redacting log scrubbing, and clear <code>is_fallback</code> flags/badges tested in <code>server/tests/ai.test.js</code> and UI E2E checks.</p>
+  </div>
+
+  <!-- 18. TESTING & VERIFICATION -->
+  <h1 class="sec"><span class="num">18</span>Testing and Verification</h1>
+  <p>
+    All checks below were freshly re-executed locally on the current codebase against PostgreSQL 19. <em>Note:
+    These results reflect reported local technical verification in the development environment rather than
+    independent third-party certification.</em>
+  </p>
+  <table>
+    <thead>
+      <tr>
+        <th style="width:28%;">Verification Suite</th>
+        <th style="width:18%;">Outcome</th>
+        <th>Scope &amp; Evidence</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Backend Tests (<code>npm test</code>)</strong></td>
+        <td><strong>26 / 26 passed</strong><br/>(8 Vitest files)</td>
+        <td>Auth &amp; profile (6), AI schema/fallback/error mapping/redaction (5), security/isolation/RBAC/JWT/CORS (4), leads CRUD &amp; partial PATCH integrity (3), radar &amp; priority scoring (3), interactions &amp; follow-ups (2), analytics &amp; demo isolation (2), cross-tenant isolation (1). <em>(Note: an initial run hit a transient Windows Vitest worker exit before passing 26/26 cleanly on re-run.)</em></td>
+      </tr>
+      <tr>
+        <td><strong>Playwright Browser E2E</strong></td>
+        <td><strong>19 / 19 passed</strong><br/>(0 console/5xx errors)</td>
+        <td>Headless Chrome verification across desktop (<code>1440×900</code>), tablet (<code>768×1024</code>), and mobile (<code>375×812</code>): login/register/logout, auth reload persistence, empty states, lead CRUD/archive/restore, interaction logging, follow-up lifecycle, Radar &amp; Analytics DB consistency, live Gemini UI analysis/drafting, and cross-user isolation.</td>
+      </tr>
+      <tr>
+        <td><strong>Live Gemini API Verification</strong></td>
+        <td><strong>4 / 4 live calls passed</strong><br/>(<code>gemini-3.5-flash-lite</code>)</td>
+        <td>Real <code>@google/genai</code> requests (separate from mocked/fallback tests): rich lead analysis + next-best-action, sparse 0-interaction non-fabrication analysis, professional email draft, and concise WhatsApp draft, all persisted with <code>is_fallback = FALSE</code>.</td>
+      </tr>
+      <tr>
+        <td><strong>Frontend Production Build &amp; Secret Scan</strong></td>
+        <td><strong>Passed</strong><br/>(<code>tsc -b &amp;&amp; vite build</code>)</td>
+        <td>Zero TypeScript errors; 1,607 modules bundled into <code>client/dist/</code>; Gitleaks Git history scan reported 0 leaks.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- 19. LIMITATIONS -->
+  <h1 class="sec"><span class="num">19</span>Limitations</h1>
+  <ul>
+    <li><strong>No real-business validation study yet:</strong> No longitudinal field study or real-customer adoption trial has been conducted; the included sample dataset consists of 20 fictional demo leads.</li>
+    <li><strong>No measured conversion lift established:</strong> LeadPulse has not been evaluated in production customer cohorts to measure empirical increases in lead conversion rates.</li>
+    <li><strong>External AI availability &amp; latency:</strong> Live AI analysis depends on Google's Gemini API availability and quota; transient <code>503</code> demand spikes were observed during testing (mitigated by a retry and clear error/fallback handling).</li>
+    <li><strong>Human judgment required:</strong> AI summaries and recommended actions are decision-support aids derived from recorded notes; business owners must review every message draft before sending.</li>
+    <li><strong>Single-business V1 UI binding &amp; manual sending:</strong> While the backend supports multiple <code>business_memberships</code> via <code>X-Business-Id</code>, the V1 frontend binds to the user's primary workspace and intentionally leaves outbound message delivery manual.</li>
+  </ul>
+
+  <!-- 20. FUTURE SCOPE -->
+  <h1 class="sec"><span class="num">20</span>Future Scope</h1>
+  <p>The following enhancements are planned as <strong>future work</strong> beyond the current V1 implementation:</p>
+  <ul>
+    <li><strong>Opt-in channel integrations (Future Work):</strong> Optional WhatsApp Business API and Gmail/SMTP reply syncing so inbound enquiries and approved outbound messages log automatically.</li>
+    <li><strong>Multi-workspace switcher UI (Future Work):</strong> Frontend workspace switcher and team member invitation flows built atop the existing <code>business_memberships</code> schema.</li>
+    <li><strong>Advanced cohort &amp; response-time reporting (Future Work):</strong> First-response latency metrics, weekly recovery rate trends, and CSV/PDF export for business owners.</li>
+    <li><strong>Empirical conversion validation (Future Work):</strong> Pilot studies with small service businesses to measure actual follow-up adherence and calibrate priority rule weights against real conversion outcomes.</li>
+  </ul>
+
+  <!-- 21. SETUP AND EXECUTION INSTRUCTIONS -->
+  <h1 class="sec"><span class="num">21</span>Setup and Execution Instructions</h1>
+  <p><strong>Prerequisites:</strong> Node.js 20+, npm 10+, and PostgreSQL 15+ (or local PostgreSQL 19 on Windows via the bundled helper script).</p>
+  <pre class="codeblock"># 1. Install backend and frontend dependencies
+npm run install:all
+
+# 2. Configure environment files (never commit .env files or real secrets)
+cp server/.env.example server/.env
+cp client/.env.example client/.env   # Optional locally; Vite proxies /api to port 4000
+
+# 3. Start isolated local PostgreSQL (optional Windows helper on port 5433) &amp; migrate
+npm run db:start
+npm run migrate
+npm run seed          # Optional: creates demo@leadpulse.local + 20 fictional demo leads
+
+# 4. Run development servers (two terminals)
+npm run dev:server    # http://localhost:4000/api/health
+npm run dev:client    # http://localhost:5173
+
+# 5. Run automated backend tests and production frontend build
+npm test
+npm run build</pre>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width:28%;">Environment Variable</th>
+        <th style="width:16%;">Scope</th>
+        <th>Purpose (Configure with Your Own Values)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td><code>DATABASE_URL</code></td><td>Backend</td><td>PostgreSQL connection string for application runtime and migrations.</td></tr>
+      <tr><td><code>TEST_DATABASE_URL</code></td><td>Backend (Test)</td><td>Isolated test database connection string used by Vitest suites.</td></tr>
+      <tr><td><code>JWT_SECRET</code></td><td>Backend</td><td>Strong random signing secret (&ge; 32 chars required in production).</td></tr>
+      <tr><td><code>CORS_ORIGIN</code></td><td>Backend</td><td>Comma-separated allowed frontend origins (e.g., <code>http://localhost:5173</code> or Vercel URL).</td></tr>
+      <tr><td><code>GEMINI_API_KEY</code></td><td>Backend</td><td>Server-side Google Gemini API key (leave blank to operate in deterministic fallback mode).</td></tr>
+      <tr><td><code>GEMINI_MODEL</code></td><td>Backend</td><td>Gemini model identifier (defaults to <code>gemini-3.5-flash-lite</code>).</td></tr>
+      <tr><td><code>VITE_API_URL</code></td><td>Frontend</td><td>Backend API base URL in production deployments; leave empty locally for Vite proxy.</td></tr>
+    </tbody>
+  </table>
+
+  <!-- 22. CONCLUSION (CORRECTED) -->
+  <h1 class="sec"><span class="num">22</span>Conclusion</h1>
+  <p>
+    LeadPulse is a locally verified V1 prepared for deployment and real-world pilot evaluation. Its technical
+    functionality—spanning Follow-up Gap Radar classification, explainable rule-based priority scoring,
+    chronological interaction and follow-up tracking, multi-tenant business isolation, and schema-validated
+    Google Gemini analysis with human-controlled drafting—has been verified locally across backend integration
+    tests, live API calls, production frontend builds, and headless browser E2E checks, while business adoption
+    and conversion impact remain to be validated through future pilot use.
+  </p>
+
+  <!-- 23. REFERENCES -->
+  <h1 class="sec"><span class="num">23</span>References</h1>
+  <ol>
+    <li>React Documentation — React 18: <code>https://react.dev/</code></li>
+    <li>TypeScript Documentation: <code>https://www.typescriptlang.org/docs/</code></li>
+    <li>Vite Documentation: <code>https://vite.dev/guide/</code></li>
+    <li>Tailwind CSS v3 Documentation: <code>https://v3.tailwindcss.com/docs</code></li>
+    <li>Express.js Documentation: <code>https://expressjs.com/</code></li>
+    <li>PostgreSQL 19 Documentation &amp; <code>node-postgres</code> (<code>pg</code>): <code>https://www.postgresql.org/docs/</code> and <code>https://node-postgres.com/</code></li>
+    <li>Google Gemini API &amp; Official <code>@google/genai</code> JS SDK: <code>https://ai.google.dev/gemini-api/docs</code></li>
+    <li>Zod Schema Validation Documentation: <code>https://zod.dev/</code></li>
+    <li>Vitest &amp; Playwright Documentation: <code>https://vitest.dev/</code> and <code>https://playwright.dev/</code></li>
+    <li>Render &amp; Vercel Deployment Documentation: <code>https://render.com/docs</code> and <code>https://vercel.com/docs</code></li>
+  </ol>
+</div>
+</body>
+</html>
