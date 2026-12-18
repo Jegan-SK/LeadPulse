@@ -1,0 +1,18 @@
+{
+  "name": "leadpulse",
+  "version": "1.0.0",
+  "private": true,
+  "description": "LeadPulse — AI-Powered Lead Recovery & Conversion Assistant",
+  "scripts": {
+    "install:all": "npm install --prefix server && npm install --prefix client",
+    "dev:server": "npm run dev --prefix server",
+    "dev:client": "npm run dev --prefix client",
+    "migrate": "npm run migrate --prefix server",
+    "seed": "npm run seed --prefix server",
+    "test": "npm test --prefix server",
+    "build": "npm run build --prefix client",
+    "db:start": "powershell -ExecutionPolicy Bypass -File scripts/dev-db.ps1 start",
+    "db:stop": "powershell -ExecutionPolicy Bypass -File scripts/dev-db.ps1 stop",
+    "db:status": "powershell -ExecutionPolicy Bypass -File scripts/dev-db.ps1 status"
+  }
+}

@@ -1,0 +1,29 @@
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Environment variables & secrets
+.env
+.env.*
+!.env.example
+**/.env
+**/.env.*
+!**/.env.example
+
+# Local isolated PostgreSQL data directory
+.pgdata/
+
+# Build & test outputs
+dist/
+build/
+coverage/
+*.tsbuildinfo
+**/dist/
+**/build/
+**/coverage/
+
+# Logs & OS files
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
